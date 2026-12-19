@@ -129,6 +129,25 @@
     });
   }
 
+  // ---------- ANCHOR SCROLL (accounts for fixed header) ----------
+  function scrollToSection(target) {
+    if (!target) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      scrollToSection(target);
+      history.pushState(null, '', href);
+    });
+  });
+
   // ---------- MAGNETIC CONTACT BUTTON ----------
   const magneticBtn = document.getElementById('contactMeBtn');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
