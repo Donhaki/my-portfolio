@@ -1,0 +1,151 @@
+# Haki — Portfolio
+
+A clean, responsive personal portfolio website for **Haki**, a web and Discord developer.  
+Built as a static site (HTML/CSS/JS) so it's fast, easy to customize, and ready to deploy on GitHub Pages.
+
+## Preview
+
+![Portfolio preview](assets/images/preview.svg)
+
+## Features
+
+- **Responsive design** — works on desktop, tablet, and mobile
+- **Dark / light mode** — toggle with saved preference (`localStorage`)
+- **Single-page layout** — smooth scrolling navigation with active section highlighting
+- **Easy to customize** — colors, content, projects, and links are simple to change
+- **No build step** — pure HTML, CSS, and JavaScript
+- **GitHub Pages ready**
+
+## Sections
+
+- **Hero** — intro, role, call-to-action, social links
+- **About** — short bio and values
+- **Services** — Web Development, Discord Development, Diligent Delivery
+- **Skills** — tech stack pills (editable)
+- **Tools** — tools you use (editable)
+- **Projects** — project cards with links and tech tags (editable)
+- **Contact** — contact details + mailto form
+
+## Tech Stack
+
+- HTML5
+- CSS3 (custom properties / variables)
+- Vanilla JavaScript
+- [Bootstrap Icons](https://icons.getbootstrap.com/) (CDN)
+- [Google Fonts](https://fonts.google.com/) — Outfit & Space Grotesk
+
+## Project Structure
+
+```text
+.
+├── index.html
+├── README.md
+└── assets/
+    ├── css/
+    │   └── style.css
+    ├── js/
+    │   └── script.js
+    └── images/
+        ├── avatar.svg
+        ├── favicon.svg
+        └── preview.svg
+```
+
+## Getting Started
+
+### Run locally
+
+Because this is a static site, you can just open `index.html` in your browser.
+
+For a better local experience (recommended), run a small static server:
+
+```bash
+# Python
+python -m http.server 5500
+
+# Node (if you have npx)
+npx serve .
+```
+
+Then open `http://localhost:5500`.
+
+## Customize It
+
+### 1. Personal info
+Edit `index.html` and update:
+- Name/role text
+- About section bio
+- Social links (GitHub, Discord, email)
+- Contact details
+- Project cards (title, description, stack, links)
+
+Look for `<!-- UPDATE: ... -->` comments in `index.html` for the main spots to change.
+
+### 2. Colors / theme
+Edit the variables at the top of `assets/css/style.css`:
+
+```css
+:root {
+  --primary: #6c7cff;
+  --primary-2: #8b5cf6;
+  --accent: #22d3ee;
+}
+```
+
+Change these to your preferred palette and the whole site updates.
+
+### 3. Projects
+In `index.html`, each project is a `<article class="project-card">` block.  
+Update:
+- project name
+- description
+- tech tags
+- demo/source links
+- banner style/image
+
+Tip: you can replace the gradient banner with a real screenshot:
+
+```html
+<div class="project-banner">
+  <img src="assets/images/your-project.png" alt="Project screenshot" />
+</div>
+```
+
+### 4. Skills & tools
+Add/remove items in the Skills and Tools sections in `index.html`.
+
+### 5. Avatar / favicon
+Replace:
+- `assets/images/avatar.svg` with your photo or logo
+- `assets/images/favicon.svg` with your favicon
+
+### 6. Contact form
+The default form uses a `mailto:` link (works without a backend).
+
+To use Formspree:
+1. Create a form at [Formspree](https://formspree.io/)
+2. Replace the form tag in `index.html`:
+
+```html
+<form class="contact-form" action="https://formspree.io/f/YOUR_ID" method="POST">
+```
+
+3. Remove/disable the mailto handler in `assets/js/script.js` if you prefer native form submission.
+
+## Deploy to GitHub Pages
+
+1. Push this folder to a GitHub repository.
+2. In your repo, go to **Settings > Pages**.
+3. Under **Source**, select `Deploy from a branch`.
+4. Choose `main` (or your default branch) and `/ (root)`.
+5. Save — your site will be published.
+
+## Notes
+
+- This portfolio is inspired by the layout style of https://itsvijay.com/ but was rebuilt with original code/content for Haki.
+- Replace placeholder links (`yourusername`, `youremail@example.com`) before publishing.
+
+## License
+
+This project is open for personal use and customization.  
+If you publish your own version, update the content and branding to make it yours.

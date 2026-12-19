@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0b0d14"/>
+      <stop offset="100%" style="stop-color:#171b2b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6c7cff"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="180" r="220" fill="#6c7cff" opacity="0.12"/>
+  <circle cx="220" cy="520" r="180" fill="#22d3ee" opacity="0.08"/>
+  <text x="100" y="290" font-family="Arial Black, Segoe UI, sans-serif" font-size="96" font-weight="800" fill="#eef0f6">Haki</text>
+  <text x="100" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="42" fill="#a2a8bd">Web &amp; Discord Developer</text>
+  <rect x="100" y="400" width="220" height="6" rx="3" fill="url(#acc)"/>
+  <text x="100" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#6c7cff">Diligent. Reliable. Clean builds.</text>
+</svg>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haki — Web & Discord Developer</title>
+  <meta name="description" content="Haki is a diligent web and Discord developer building clean, reliable, and responsive digital experiences." />
+  <meta name="author" content="Haki" />
+  <meta property="og:title" content="Haki — Web & Discord Developer" />
+  <meta property="og:description" content="Diligent web and Discord developer crafting clean, reliable experiences." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Haki home">
+        <span class="brand-mark">&lt;</span><span class="brand-name">Haki</span><span class="brand-mark"> /&gt;</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+          </button>
+          <a class="btn btn-primary btn-sm" href="#contact">Let's talk</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section" id="home">
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-line"></span>
+            Web &amp; Discord Developer
+          </p>
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="text-gradient">Haki</span>.
+          </h1>
+          <p class="hero-subtitle reveal">
+            I build clean, responsive websites and reliable Discord experiences.
+            <span class="muted-strong">Diligent by nature</span> &mdash; I care about the details, the performance, and getting it done right.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="#projects">
+              View my work <i class="bi bi-arrow-right"></i>
+            </a>
+            <a class="btn btn-ghost" href="#contact">
+              <i class="bi bi-chat-dots"></i> Contact me
+            </a>
+          </div>
+          <div class="hero-meta reveal">
+            <div class="meta-item">
+              <span class="meta-dot"></span>
+              <span>Available for projects</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="hero-socials">
+              <!-- UPDATE: replace # with your real links -->
+              <a class="social-link" href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a class="social-link" href="https://discord.com/users/yourid" target="_blank" rel="noopener" aria-label="Discord"><i class="bi bi-discord"></i></a>
+              <a class="social-link" href="mailto:youremail@example.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-card">
+            <div class="profile-card-top">
+              <div class="status-pill"><span class="status-dot"></span>online</div>
+            </div>
+            <div class="profile-avatar">
+              <!-- Replace assets/images/avatar.svg with your own photo/logo -->
+              <img src="assets/images/avatar.svg" alt="Haki avatar" class="avatar-img" />
+            </div>
+            <div class="profile-info">
+              <p class="profile-name">Haki</p>
+              <p class="profile-role">Web &amp; Discord Developer</p>
+            </div>
+            <div class="profile-tags">
+              <span class="tag">Diligent</span>
+              <span class="tag">Creative</span>
+              <span class="tag">Reliable</span>
+            </div>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="stat-icon"><i class="bi bi-code-slash"></i></span>
+                <div>
+                  <p class="stat-label">Focus</p>
+                  <p class="stat-value">Clean builds</p>
+                </div>
+              </div>
+              <div class="stat">
+                <span class="stat-icon"><i class="bi bi-lightning-charge"></i></span>
+                <div>
+                  <p class="stat-label">Mindset</p>
+                  <p class="stat-value">Ship it right</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about">
+        <span>Scroll</span>
+        <i class="bi bi-arrow-down"></i>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">About</p>
+          <h2 class="section-title">A bit about <span class="text-gradient">me</span></h2>
+          <p class="section-subtitle">The person behind the code.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <div class="about-icon-wrap">
+              <i class="bi bi-person-badge"></i>
+            </div>
+            <h3>Who I am</h3>
+            <p>
+              I'm <strong>Haki</strong>, a web developer and Discord developer who takes pride in doing things properly.
+              I'm diligent in what I do &mdash; whether it's building a responsive website from scratch or setting up
+              a Discord server that actually works the way it should.
+            </p>
+            <p>
+              I enjoy turning ideas into clean, functional, and good-looking digital products. When I take on something,
+              I see it through with care and attention to detail.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight"><i class="bi bi-check2-circle"></i><span>Web Development</span></div>
+              <div class="highlight"><i class="bi bi-check2-circle"></i><span>Discord Development</span></div>
+              <div class="highlight"><i class="bi bi-check2-circle"></i><span>Detail-oriented &amp; diligent</span></div>
+              <div class="highlight"><i class="bi bi-check2-circle"></i><span>Reliable delivery</span></div>
+            </div>
+          </div>
+
+          <div class="about-side reveal">
+            <div class="info-card">
+              <p class="info-card-label">What I value</p>
+              <ul class="value-list">
+                <li>
+                  <span class="value-icon"><i class="bi bi-bullseye"></i></span>
+                  <div>
+                    <strong>Quality over shortcuts</strong>
+                    <p>I build things to last, not just to look done.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="value-icon"><i class="bi bi-eye"></i></span>
+                  <div>
+                    <strong>Attention to detail</strong>
+                    <p>The small things make the big difference.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="value-icon"><i class="bi bi-rocket-takeoff"></i></span>
+                  <div>
+                    <strong>Always learning</strong>
+                    <p>I keep sharpening my skills and exploring new tools.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Services</p>
+          <h2 class="section-title">What I <span class="text-gradient">do</span></h2>
+          <p class="section-subtitle">Focused on web and Discord &mdash; built with care.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card reveal">
+            <div class="card-icon"><i class="bi bi-window-stack"></i></div>
+            <h3>Web Development</h3>
+            <p>Responsive, modern websites that look great on every screen. Clean structure, smooth interactions, and a solid user experience.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-icon"><i class="bi bi-discord"></i></div>
+            <h3>Discord Development</h3>
+            <p>Custom Discord bots, server setups, and automations built to be reliable, organized, and easy for your community to use.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-icon"><i class="bi bi-stars"></i></div>
+            <h3>Diligent Delivery</h3>
+            <p>I don't cut corners. From planning to the final polish, I put in the work to make sure the result is something to be proud of.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">My <span class="text-gradient">toolkit</span></h2>
+          <p class="section-subtitle">Technologies I work with. (Update this list to match your stack.)</p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <!-- UPDATE: add/remove skills to match what you use -->
+          <div class="skill-pill"><i class="bi bi-filetype-html"></i><span>HTML</span></div>
+          <div class="skill-pill"><i class="bi bi-filetype-css"></i><span>CSS</span></div>
+          <div class="skill-pill"><i class="bi bi-filetype-js"></i><span>JavaScript</span></div>
+          <div class="skill-pill"><i class="bi bi-bootstrap"></i><span>Bootstrap</span></div>
+          <div class="skill-pill"><i class="bi bi-filetype-jsx"></i><span>React</span></div>
+          <div class="skill-pill"><i class="bi bi-node-plus"></i><span>Node.js</span></div>
+          <div class="skill-pill"><i class="bi bi-discord"></i><span>Discord.js</span></div>
+          <div class="skill-pill"><i class="bi bi-database"></i><span>MongoDB</span></div>
+          <div class="skill-pill"><i class="bi bi-git"></i><span>Git</span></div>
+          <div class="skill-pill"><i class="bi bi-terminal"></i><span>APIs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOLS ==================== -->
+    <section class="section section-alt" id="tools">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Tools</p>
+          <h2 class="section-title">Tools I <span class="text-gradient">use</span></h2>
+          <p class="section-subtitle">The daily drivers behind my work.</p>
+        </div>
+
+        <div class="tools-grid reveal">
+          <!-- UPDATE: swap in your real tools -->
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-code-square"></i></div>
+            <p>VS Code</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-github"></i></div>
+            <p>GitHub</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-discord"></i></div>
+            <p>Discord</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-palette"></i></div>
+            <p>Figma</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-terminal-fill"></i></div>
+            <p>Terminal</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="bi bi-browser-chrome"></i></div>
+            <p>DevTools</p>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- ==================== PROJECTS ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Projects</p>
+          <h2 class="section-title">Things I've <span class="text-gradient">built</span></h2>
+          <p class="section-subtitle">A few projects I'm proud of. (Replace these with your own.)</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1 - UPDATE with your real project -->
+          <article class="project-card reveal">
+            <div class="project-banner">
+              <div class="project-banner-inner project-banner-1">
+                <i class="bi bi-globe2"></i>
+                <span>Web Project</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <p class="project-type">Website</p>
+                <div class="project-links">
+                  <!-- UPDATE: add your live/demo and GitHub links -->
+                  <a href="#" class="project-link" aria-label="Live demo" title="Live demo"><i class="bi bi-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" aria-label="Source code" title="Source code"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+              <h3 class="project-title">Project Name One</h3>
+              <p class="project-desc">A short description of what this project does, the problem it solves, and what you built. Keep it clear and simple.</p>
+              <div class="project-stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 - UPDATE with your real project -->
+          <article class="project-card reveal">
+            <div class="project-banner">
+              <div class="project-banner-inner project-banner-2">
+                <i class="bi bi-discord"></i>
+                <span>Discord Bot</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <p class="project-type">Discord Bot</p>
+                <div class="project-links">
+                  <a href="#" class="project-link" aria-label="Live demo" title="Live demo"><i class="bi bi-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" aria-label="Source code" title="Source code"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+              <h3 class="project-title">Discord Bot Project</h3>
+              <p class="project-desc">A Discord bot built to handle moderation, utilities, or community features. Describe what it does and why it's useful.</p>
+              <div class="project-stack">
+                <span>Node.js</span><span>Discord.js</span><span>MongoDB</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 - UPDATE with your real project -->
+          <article class="project-card reveal">
+            <div class="project-banner">
+              <div class="project-banner-inner project-banner-3">
+                <i class="bi bi-layout-text-window-reverse"></i>
+                <span>Web App</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <p class="project-type">Web App</p>
+                <div class="project-links">
+                  <a href="#" class="project-link" aria-label="Live demo" title="Live demo"><i class="bi bi-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" aria-label="Source code" title="Source code"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+              <h3 class="project-title">Project Name Three</h3>
+              <p class="project-desc">Another project showcase. Swap this with a real project &mdash; a landing page, dashboard, bot dashboard, or anything you've built.</p>
+              <div class="project-stack">
+                <span>React</span><span>Node.js</span><span>API</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-note reveal">
+          <p><i class="bi bi-info-circle"></i> Want to see more? Check out my <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="inline-link">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Let's <span class="text-gradient">work together</span></h2>
+          <p class="section-subtitle">Got a project, a Discord bot idea, or just want to say hi? My inbox is open.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <h3>Get in touch</h3>
+              <p>I'm open to web and Discord development work. Tell me what you need and I'll get back to you.</p>
+
+              <div class="contact-methods">
+                <!-- UPDATE: replace with your real contact details -->
+                <a class="contact-method" href="mailto:youremail@example.com">
+                  <span class="method-icon"><i class="bi bi-envelope"></i></span>
+                  <div>
+                    <span class="method-label">Email</span>
+                    <span class="method-value">youremail@example.com</span>
+                  </div>
+                </a>
+                <a class="contact-method" href="https://discord.com/users/yourid" target="_blank" rel="noopener">
+                  <span class="method-icon"><i class="bi bi-discord"></i></span>
+                  <div>
+                    <span class="method-label">Discord</span>
+                    <span class="method-value">your-discord-handle</span>
+                  </div>
+                </a>
+                <a class="contact-method" href="https://github.com/yourusername" target="_blank" rel="noopener">
+                  <span class="method-icon"><i class="bi bi-github"></i></span>
+                  <div>
+                    <span class="method-label">GitHub</span>
+                    <span class="method-value">github.com/yourusername</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal">
+            <!-- This form opens the user's mail app (no backend needed).
+                 To use Formspree instead, replace the <form> tag with:
+                 <form action="https://formspree.io/f/YOUR_ID" method="POST"> and remove the JS mailto handler. -->
+            <form class="contact-form" id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                Send message <i class="bi bi-send"></i>
+              </button>
+              <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+          <span class="brand-mark">&lt;</span><span class="brand-name">Haki</span><span class="brand-mark"> /&gt;</span>
+        </a>
+        <p>Web &amp; Discord Developer. Built with diligence.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-socials">
+        <a class="social-link" href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a class="social-link" href="https://discord.com/users/yourid" target="_blank" rel="noopener" aria-label="Discord"><i class="bi bi-discord"></i></a>
+        <a class="social-link" href="mailto:youremail@example.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Haki. All rights reserved.</p>
+      <p class="footer-note">Designed &amp; built by Haki.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

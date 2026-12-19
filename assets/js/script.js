@@ -1,0 +1,158 @@
+/**
+ * HAKI PORTFOLIO — Scripts
+ * Handles: theme toggle, mobile nav, header scroll,
+ * active nav link, reveal-on-scroll, back-to-top, footer year.
+ */
+
+(() => {
+  'use strict';
+
+  // ---------- THEME ----------
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    body.classList.toggle('light', isLight);
+    if (themeIcon) {
+      themeIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+    }
+    localStorage.setItem('theme', theme);
+  }
+
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = body.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(next);
+    });
+  }
+
+  // ---------- HEADER SCROLL ----------
+  const header = document.getElementById('site-header');
+  const backToTop = document.getElementById('backToTop');
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 20);
+    if (backToTop) backToTop.classList.toggle('show', y > 500);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---------- MOBILE NAV ----------
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  function setNav(open) {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.contains('open');
+      setNav(!isOpen);
+    });
+  }
+
+  // Close menu when a nav link is clicked
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => setNav(false));
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!navMenu || !navToggle) return;
+    const open = navMenu.classList.contains('open');
+    if (open && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      setNav(false);
+    }
+  });
+
+  // ---------- ACTIVE NAV LINK ON SCROLL ----------
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+  function updateActiveLink() {
+    const offset = 120;
+    let currentId = '';
+    sections.forEach((section) => {
+      const top = section.offsetTop - offset;
+      const bottom = top + section.offsetHeight;
+      if (window.scrollY >= top && window.scrollY < bottom) {
+        currentId = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach((link) => {
+      const match = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', match);
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+
+  // ---------- REVEAL ON SCROLL ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    // Fallback: show everything
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  // ---------- BACK TO TOP ----------
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ---------- FOOTER YEAR ----------
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // ---------- CONTACT FORM (mailto fallback) ----------
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // UPDATE: replace with your real email address
+      const to = 'youremail@example.com';
+      const mailSubject = encodeURIComponent(subject || `Portfolio message from ${name}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\n${message}`
+      );
+
+      window.location.href = `mailto:${to}?subject=${mailSubject}&body=${mailBody}`;
+
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Your mail app should open. If not, email me directly.';
+        status.classList.add('show');
+      }
+      form.reset();
+    });
+  }
+})();
