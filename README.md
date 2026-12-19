@@ -20,7 +20,7 @@ Built as a static site (HTML/CSS/JS) so it's fast, easy to customize, and ready 
 
 - **Hero** — intro, role, call-to-action, social links
 - **About** — short bio and values
-- **Services** — Web Development, Discord Development, Diligent Delivery
+- **Services** — Web Development, Discord Development, Careful Execution
 - **Skills** — tech stack pills (editable)
 - **Tools** — tools you use (editable)
 - **Projects** — project cards with links and tech tags (editable)
@@ -86,9 +86,10 @@ Edit the variables at the top of `assets/css/style.css`:
 
 ```css
 :root {
-  --primary: #6c7cff;
-  --primary-2: #8b5cf6;
-  --accent: #22d3ee;
+  --primary: #d94a4a;   /* red accent */
+  --accent: #d94a4a;
+  --bg: #101113;        /* dark grey */
+  --bg-elev: #18191d;
 }
 ```
 
@@ -103,7 +104,7 @@ Update:
 - demo/source links
 - banner style/image
 
-Tip: you can replace the gradient banner with a real screenshot:
+Tip: you can replace the flat-colour banner with a real screenshot:
 
 ```html
 <div class="project-banner">
@@ -143,7 +144,7 @@ To use Formspree:
 ## Notes
 
 - This portfolio is inspired by the layout style of https://itsvijay.com/ but was rebuilt with original code/content for Haki.
-- Replace placeholder links (`yourusername`, `youremail@example.com`) before publishing.
+- Contact details are set: `matthewvegba@gmail.com`, Discord `donhaki9928`, GitHub `github.com/donhaki`.
 
 ## License
 

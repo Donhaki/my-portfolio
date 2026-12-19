@@ -45,17 +45,22 @@
 
   // ---------- MOBILE NAV ----------
   const navToggle = document.getElementById('navToggle');
+  const navToggleIcon = document.getElementById('navToggleIcon');
   const navMenu = document.getElementById('navMenu');
 
   function setNav(open) {
     if (!navMenu || !navToggle) return;
     navMenu.classList.toggle('open', open);
     navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (navToggleIcon) {
+      navToggleIcon.className = open ? 'bi bi-x-lg' : 'bi bi-list';
+    }
   }
 
   if (navToggle) {
-    navToggle.addEventListener('click', () => {
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = navMenu.classList.contains('open');
       setNav(!isOpen);
     });
@@ -124,6 +129,51 @@
     });
   }
 
+  // ---------- MAGNETIC CONTACT BUTTON ----------
+  const magneticBtn = document.getElementById('contactMeBtn');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (magneticBtn && finePointer && !reducedMotion) {
+    const magneticIcon = magneticBtn.querySelector('.chat-typing-icon, i');
+    const strength = 0.28;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = null;
+
+    function paintMagnet() {
+      currentX = targetX;
+      currentY = targetY;
+      magneticBtn.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      if (magneticIcon) {
+        magneticIcon.style.transform = `translate3d(${currentX * 0.4}px, ${currentY * 0.4}px, 0)`;
+      }
+      frame = null;
+    }
+
+    function queueMagnet() {
+      if (frame === null) frame = requestAnimationFrame(paintMagnet);
+    }
+
+    magneticBtn.addEventListener('mousemove', (e) => {
+      // Use the untransformed centre so the effect doesn't drift as the button moves.
+      const rect = magneticBtn.getBoundingClientRect();
+      const centreX = rect.left - currentX + rect.width / 2;
+      const centreY = rect.top - currentY + rect.height / 2;
+      targetX = (e.clientX - centreX) * strength;
+      targetY = (e.clientY - centreY) * strength - 2;
+      queueMagnet();
+    });
+
+    magneticBtn.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      queueMagnet();
+    });
+  }
+
   // ---------- FOOTER YEAR ----------
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -138,8 +188,7 @@
       const subject = document.getElementById('subject').value.trim();
       const message = document.getElementById('message').value.trim();
 
-      // UPDATE: replace with your real email address
-      const to = 'youremail@example.com';
+      const to = 'matthewvegba@gmail.com';
       const mailSubject = encodeURIComponent(subject || `Portfolio message from ${name}`);
       const mailBody = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\n\n${message}`
