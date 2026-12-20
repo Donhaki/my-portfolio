@@ -1214,7 +1214,8 @@ section[id] { scroll-margin-top: 96px; }
   .nav-link { display: block; padding: 12px 10px; }
   .nav-link.active::after { display: none; }
   .nav-link.active { background: rgba(143, 134, 216,0.08); color: var(--primary); }
-  .nav-actions { justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); }
+  .nav-actions { justify-content: flex-start; padding-top: 12px; border-top: 1px solid var(--border); }
+  .nav-actions .btn { width: 100%; justify-content: center; }
   .cards-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .tools-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1222,19 +1223,24 @@ section[id] { scroll-margin-top: 96px; }
   .about-highlights { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-bottom { flex-direction: column; }
-  .hero { min-height: auto; padding-top: 110px; }
-  .portrait-frame { width: min(100%, 440px); }
+  .hero { min-height: auto; padding-top: 104px; padding-bottom: 40px; }
+  .hero-copy { gap: 16px; }
+  .hero-subtitle { font-size: 1rem; line-height: 1.8; }
+  .hero-visual { justify-content: center; }
+  .portrait-frame { width: min(100%, 420px); }
   .portrait-caption { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .hero-meta { gap: 14px; }
+  .hero-meta { gap: 14px; width: 100%; padding-top: 18px; margin-top: 10px; }
   .meta-divider { display: none; }
   .scroll-hint { display: none; }
   .hero-title { font-size: clamp(2.1rem, 9vw, 3.2rem); }
+  .about-card, .info-card, .contact-card, .contact-form-wrap { padding: 24px; }
 }
 
 @media (max-width: 420px) {
   .container { width: min(100% - 32px, var(--container)); }
   .profile-stats { grid-template-columns: 1fr; }
-  .hero-cta { flex-direction: column; align-items: flex-start; }
-  .btn { width: 100%; justify-content: center; }
-  .hero-cta .btn { width: auto; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; }
+  .project-actions { flex-direction: column; }
+  .project-actions .btn { width: 100%; }
 }
