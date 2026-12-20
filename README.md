@@ -141,10 +141,6 @@ To use Formspree:
 4. Choose `main` (or your default branch) and `/ (root)`.
 5. Save — your site will be published.
 
-## Notes
-
-- This portfolio is inspired by the layout style of https://itsvijay.com/ but was rebuilt with original code/content for Haki.
-- Contact details are set: `matthewvegba@gmail.com`, Discord `donhaki9928`, GitHub `github.com/donhaki`.
 
 ## License
 
