@@ -1,8 +1,14 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#101113"/>
-  <rect x="60" y="60" width="1080" height="510" rx="16" fill="none" stroke="#2a2b30"/>
-  <text x="100" y="290" font-family="Arial, Segoe UI, sans-serif" font-size="96" font-weight="700" fill="#f2f2f3">Haki</text>
-  <text x="100" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="42" fill="#a3a3aa">Web &amp; Discord Developer</text>
-  <rect x="100" y="400" width="64" height="4" fill="#d94a4a"/>
-  <text x="100" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#d94a4a">Clean work. Reliable delivery.</text>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171821"/>
+      <stop offset="100%" stop-color="#111216"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="10" fill="none" stroke="rgba(255,255,255,0.12)"/>
+  <text x="110" y="270" font-family="Arial, Segoe UI, sans-serif" font-size="84" font-weight="700" fill="#f1f1f4">Haki</text>
+  <text x="110" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#a7a8b2">Web &amp; Discord Developer</text>
+  <rect x="110" y="388" width="56" height="3" fill="#8f86d8"/>
+  <text x="110" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#b8b2ea">This portfolio. Yes, I built this too.</text>
 </svg>

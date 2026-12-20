@@ -1218,7 +1218,7 @@ body.light .contact-card:hover { box-shadow: 0 16px 36px rgba(30, 35, 60, 0.12);
   .portrait-frame { width: min(100%, 520px); }
   .profile-card { max-width: 440px; }
   .about-grid { grid-template-columns: 1fr; }
-  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
   .tools-grid { grid-template-columns: repeat(3, 1fr); }
   .contact-grid { grid-template-columns: 1fr; }
 }
