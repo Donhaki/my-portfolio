@@ -1,35 +1,11 @@
 /**
- * HAKI PORTFOLIO — Scripts
- * Handles: theme toggle, mobile nav, header scroll, anchor scrolling,
+ * HAKI PORTFOLIO â€” Scripts
+ * Handles: mobile nav, header scroll, anchor scrolling,
  * active nav link, reveal-on-scroll, magnetic button, back-to-top, footer year.
  */
 
 (() => {
   'use strict';
-
-  // ---------- THEME ----------
-  const body = document.body;
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-
-  function applyTheme(theme) {
-    const isLight = theme === 'light';
-    body.classList.toggle('light', isLight);
-    if (themeIcon) {
-      themeIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
-    }
-    localStorage.setItem('theme', theme);
-  }
-
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  applyTheme(savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const next = body.classList.contains('light') ? 'dark' : 'light';
-      applyTheme(next);
-    });
-  }
 
   // ---------- HEADER SCROLL ----------
   const header = document.getElementById('site-header');
@@ -220,7 +196,7 @@
 
       const status = document.getElementById('formStatus');
       if (status) {
-        status.textContent = 'Opening Gmail — your message is ready to send.';
+        status.textContent = 'Opening Gmail â€” your message is ready to send.';
         status.classList.add('show');
       }
       form.reset();
