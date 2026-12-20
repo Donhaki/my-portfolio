@@ -1,7 +1,7 @@
 /**
  * HAKI PORTFOLIO — Scripts
- * Handles: theme toggle, mobile nav, header scroll,
- * active nav link, reveal-on-scroll, back-to-top, footer year.
+ * Handles: theme toggle, mobile nav, header scroll, anchor scrolling,
+ * active nav link, reveal-on-scroll, magnetic button, back-to-top, footer year.
  */
 
 (() => {
@@ -197,7 +197,7 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ---------- CONTACT FORM (mailto fallback) ----------
+  // ---------- CONTACT FORM (opens Gmail compose directly) ----------
   const form = document.getElementById('contactForm');
   if (form) {
     form.addEventListener('submit', (e) => {
@@ -212,12 +212,15 @@
       const mailBody = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\n\n${message}`
       );
+      const gmailUrl =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${mailSubject}&body=${mailBody}`;
 
-      window.location.href = `mailto:${to}?subject=${mailSubject}&body=${mailBody}`;
+      const opened = window.open(gmailUrl, '_blank', 'noopener');
+      if (!opened) window.location.href = gmailUrl;
 
       const status = document.getElementById('formStatus');
       if (status) {
-        status.textContent = 'Your mail app should open. If not, email me directly.';
+        status.textContent = 'Opening Gmail — your message is ready to send.';
         status.classList.add('show');
       }
       form.reset();

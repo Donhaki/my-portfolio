@@ -121,7 +121,7 @@ Replace:
 - `assets/images/favicon.svg` with your favicon
 
 ### 6. Contact form
-The default form uses a `mailto:` link (works without a backend).
+The default form opens a prefilled Gmail compose window (works without a backend).
 
 To use Formspree:
 1. Create a form at [Formspree](https://formspree.io/)
