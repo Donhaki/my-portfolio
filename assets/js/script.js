@@ -169,6 +169,85 @@
     });
   }
 
+  // ---------- PROJECT GALLERY ----------
+  const gallery = document.getElementById('projectGallery');
+  const track = document.getElementById('galleryTrack');
+  const dotsWrap = document.getElementById('galleryDots');
+  const counter = document.getElementById('galleryCounter');
+  const prevBtn = document.getElementById('prevProject');
+  const nextBtn = document.getElementById('nextProject');
+
+  if (gallery && track) {
+    const slides = Array.from(track.querySelectorAll('.project-card'));
+    const total = slides.length;
+    let current = 0;
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function render() {
+      track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.inert = !active;
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((dot, i) => {
+          const active = i === current;
+          dot.classList.toggle('active', active);
+          if (active) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+      if (counter) counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+    }
+
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      render();
+    }
+
+    if (dotsWrap && total > 1) {
+      slides.forEach((slide, i) => {
+        const title = slide.querySelector('h3')?.textContent.trim() || `Project ${i + 1}`;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'gallery-dot';
+        dot.setAttribute('aria-label', `Go to project ${i + 1}: ${title}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    gallery.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    // Swipe support on touch devices
+    const stage = gallery.querySelector('.gallery-stage');
+    if (stage) {
+      let startX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const delta = e.changedTouches[0].clientX - startX;
+        if (Math.abs(delta) > 50) goTo(current + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+
+    render();
+  }
+
   // ---------- FOOTER YEAR ----------
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

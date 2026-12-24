@@ -10,8 +10,9 @@ Built as a static site (HTML/CSS/JS) so it's fast, easy to customize, and ready 
 ## Features
 
 - **Responsive design** — works on desktop, tablet, and mobile
-- **Dark / light mode** — toggle with saved preference (`localStorage`)
+- **Dark theme** — consistent glassmorphic dark styling with a periwinkle accent
 - **Single-page layout** — smooth scrolling navigation with active section highlighting
+- **Project gallery** — browse projects with Previous/Next buttons, dots, keyboard arrows, and swipe
 - **Easy to customize** — colors, content, projects, and links are simple to change
 - **No build step** — pure HTML, CSS, and JavaScript
 - **GitHub Pages ready**
@@ -23,7 +24,7 @@ Built as a static site (HTML/CSS/JS) so it's fast, easy to customize, and ready 
 - **Services** — Web Development, Discord Development, Careful Execution
 - **Skills** — tech stack pills (editable)
 - **Tools** — tools you use (editable)
-- **Projects** — project cards with links and tech tags (editable)
+- **Projects** — interactive gallery of project cards with links and tech tags (editable)
 - **Contact** — contact details + mailto form
 
 ## Tech Stack
@@ -48,6 +49,8 @@ Built as a static site (HTML/CSS/JS) so it's fast, easy to customize, and ready 
     └── images/
         ├── avatar.svg
         ├── favicon.svg
+        ├── hero-visual.jpg
+        ├── mod-mail-project.png
         └── preview.svg
 ```
 
@@ -86,18 +89,18 @@ Edit the variables at the top of `assets/css/style.css`:
 
 ```css
 :root {
-  --primary: #d94a4a;   /* red accent */
-  --accent: #d94a4a;
-  --bg: #101113;        /* dark grey */
-  --bg-elev: #18191d;
+  --primary: #8f86d8;   /* muted periwinkle accent */
+  --accent: #8f86d8;
+  --bg: #111216;        /* dark grey */
+  --bg-elev: #181a20;
 }
 ```
 
 Change these to your preferred palette and the whole site updates.
 
 ### 3. Projects
-In `index.html`, each project is a `<article class="project-card">` block.  
-Update:
+In `index.html`, each project is a `<article class="project-card">` slide inside `#galleryTrack`.  
+Add or remove slides (and update each slide's `aria-label` like `"1 of 2: ..."`), then update:
 - project name
 - description
 - tech tags
@@ -115,8 +118,9 @@ Tip: you can replace the flat-colour banner with a real screenshot:
 ### 4. Skills & tools
 Add/remove items in the Skills and Tools sections in `index.html`.
 
-### 5. Avatar / favicon
+### 5. Hero visual / avatar / favicon
 Replace:
+- `assets/images/hero-visual.jpg` with a hero image that fits the dark theme
 - `assets/images/avatar.svg` with your photo or logo
 - `assets/images/favicon.svg` with your favicon
 
